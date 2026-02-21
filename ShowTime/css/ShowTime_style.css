@@ -1,0 +1,1236 @@
+/* ================= ROOT VARIABLES ================= */
+:root {
+    --fuchsia: #ff1493;
+    --fuchsia-light: #ff66b2;
+    --fuchsia-dark: #e01283;
+    --text: #111;
+    --muted: #666;
+    --bg: #fff;
+    --card: #fafafa;
+    --border: #eee;
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* ================= RESET ================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    height: 100%;
+}
+
+/* ================= TYPOGRAPHY ================= */
+.title-xl {
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.title-lg {
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* ================= LINKS ================= */
+a {
+    color: var(--fuchsia);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ================= BUTTONS ================= */
+button {
+    cursor: pointer;
+    border: 0;
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    font-weight: 600;
+    background: var(--fuchsia);
+    color: #fff;
+    transition: 0.3s ease;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+button.ghost {
+    background: transparent;
+    color: var(--fuchsia);
+    border: 2px solid var(--fuchsia);
+}
+
+button.ghost:hover {
+    background: var(--fuchsia);
+    color: #fff;
+}
+
+/* ================= BUTTON STYLES FOR HEADER ================= */
+.solid {
+    display: inline-block;
+    background: var(--fuchsia);
+    color: white;
+    padding: 0.7rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+    text-decoration: none;
+}
+
+.solid:hover {
+    opacity: 0.9;
+    text-decoration: none;
+}
+
+/* ================= FORMS ================= */
+input,
+select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+/* ================= LAYOUT ================= */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.grid {
+    display: grid;
+    gap: 16px;
+}
+
+.grid.cards {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.space {
+    height: 16px;
+}
+
+/* ================= HEADER (NORMAL FLOW) ================= */
+#siteHeader {
+    position: relative;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    width: 100%;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 1rem 0;
+}
+
+/* ================= BRAND ================= */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px;
+}
+
+.brand img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.brand .title {
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+
+/* ================= SEARCH ================= */
+.searchbar {
+    flex: 1;
+    display: flex;
+    gap: 8px;
+    max-width: 400px;
+}
+
+.searchbar input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.searchbar button {
+    white-space: nowrap;
+    padding: 0.75rem 1.5rem;
+}
+
+/* ================= ACTIONS ================= */
+.actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-left: auto;
+}
+
+.iconbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.6rem 0.9rem;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-weight: 600;
+}
+
+/* ================= AUTH BUTTONS IN HEADER ================= */
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.auth-buttons a.solid {
+    background: var(--fuchsia);
+    color: white;
+    padding: 0.7rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-buttons a.ghost {
+    background: transparent;
+    color: var(--fuchsia);
+    padding: 0.65rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    border: 2px solid var(--fuchsia);
+    text-decoration: none;
+}
+
+.auth-buttons a.ghost:hover {
+    background: var(--fuchsia);
+    color: white;
+}
+
+.auth-buttons button.ghost {
+    background: transparent;
+    color: var(--fuchsia);
+    padding: 0.65rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    border: 2px solid var(--fuchsia);
+}
+
+.auth-buttons button.ghost:hover {
+    background: var(--fuchsia);
+    color: white;
+}
+
+/* ================= BADGE ================= */
+.badge {
+    background: var(--fuchsia);
+    color: #fff;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    padding: 4px 7px;
+}
+
+/* ================= HERO ================= */
+.hero {
+    margin: 12px 0;
+}
+
+/* ================= FILTERS ================= */
+.filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+    margin: 30px 0 20px 0;
+}
+
+/* ================= CARDS ================= */
+.card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.card .p {
+    padding: 12px 14px;
+}
+
+/* Reserve button in cards */
+.reserve-btn {
+    background: var(--fuchsia);
+    color: white;
+    border: none;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.reserve-btn:hover {
+    opacity: 0.9;
+}
+
+/* Pill style for tags */
+.pill {
+    background: var(--card);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    display: inline-block;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    border-top: 1px solid var(--border);
+    padding: 14px 16px;
+    color: var(--muted);
+    margin-top: 2rem;
+}
+
+/* ================= LOGIN / SIGNUP ONLY ================= */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f5f5f5;
+}
+
+.login-box,
+.signup-box {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 400px;
+    width: 100%;
+    border: 1px solid var(--border);
+}
+
+/* ================= UTILITIES ================= */
+.hidden {
+    display: none !important;
+}
+
+.error {
+    text-align: center;
+    padding: 3rem;
+    color: #ff4757;
+}
+
+/* Back button */
+.back-btn {
+    margin-bottom: 1.5rem;
+}
+
+/* Split layout (used in details) */
+.split {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.split>.card {
+    flex: 1;
+}
+
+.split img {
+    height: auto;
+    max-height: 500px;
+    object-fit: cover;
+}
+
+.desc {
+    line-height: 1.6;
+    font-size: 1.05rem;
+}
+
+/* ================= CONCERT DETAILS LAYOUT ================= */
+
+.concert-details-layout {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    margin-top: 2rem;
+}
+
+.concert-image-side {
+    flex: 0 0 40%;
+    max-width: 500px;
+}
+
+.concert-main-image {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.concert-info-side {
+    flex: 1;
+}
+
+.concert-header {
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 1rem;
+}
+
+.concert-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+}
+
+.concert-artist {
+    font-size: 1.5rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.concert-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.meta-card {
+    background: var(--card);
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.meta-card.full-width {
+    grid-column: 1 / -1;
+}
+
+.meta-label {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.meta-value {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.concert-description-box {
+    background: var(--card);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--fuchsia);
+    margin-bottom: 2rem;
+}
+
+.concert-description-box h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--text);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.concert-description-box p {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--text);
+    margin: 0;
+}
+
+.concert-action-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    background: var(--card);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+}
+
+.price-display {
+    text-align: right;
+}
+
+.price-label {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+}
+
+.price-amount {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--fuchsia);
+}
+
+.reserve-button-large {
+    padding: 0.75rem 2rem;
+    font-size: 1.125rem;
+    background: var(--fuchsia);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: opacity 0.3s ease;
+}
+
+.reserve-button-large:hover {
+    opacity: 0.9;
+}
+
+.booking-note {
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 1rem;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .topbar {
+        flex-direction: column;
+        padding: 0.5rem 0;
+        gap: 1rem;
+    }
+
+    .actions {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .searchbar {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .grid.cards {
+        grid-template-columns: 1fr;
+    }
+
+    .brand {
+        min-width: auto;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .brand img {
+        width: 50px;
+        height: 50px;
+    }
+
+    /* Concert details responsive */
+    .concert-details-layout {
+        flex-direction: column;
+    }
+
+    .concert-image-side {
+        flex: 0 0 auto;
+        max-width: 100%;
+    }
+
+    .concert-title {
+        font-size: 1.8rem;
+    }
+
+    .concert-artist {
+        font-size: 1.25rem;
+    }
+
+    .concert-action-section {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .price-display {
+        text-align: center;
+    }
+
+    .concert-meta-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .split {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .concert-meta-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .title-xl {
+        font-size: 1.4rem;
+    }
+
+    .concert-title {
+        font-size: 1.6rem;
+    }
+}
+
+/* ========== SIGNUP PAGE STYLES ========== */
+/* ΜΟΝΟ ΓΙΑ ΤΗΝ ΣΕΛΙΔΑ ΕΓΓΡΑΦΗΣ */
+
+.signup-body {
+    background-color: #fff5f7;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.signup-container {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* Κουμπί επιστροφής - ΑΣΠΡΟ με ροζ γράμματα */
+.signup-back-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 20px;
+    margin: 20px;
+    background-color: white; /* ΑΣΠΡΟ background */
+    color: var(--fuchsia); /* Ροζ γράμματα */
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 0 4px 12px rgba(255, 20, 147, 0.2); /* Χρήση του var(--fuchsia) */
+    border: 2px solid var(--fuchsia); /* Ροζ border */
+    transition: all 0.3s ease;
+}
+
+.signup-back-btn:hover {
+    background-color: var(--fuchsia); /* Ροζ στο hover */
+    color: white; /* Λευκά γράμματα στο hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 20, 147, 0.3);
+    text-decoration: none;
+}
+
+.signup-back-btn-logo {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    /* Χωρίς filter - φυσικά χρώματα */
+}
+
+/* Header - ΑΣΠΡΟ με ροζ γράμματα */
+.signup-login-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: white; /* ΑΣΠΡΟ background */
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(255, 20, 147, 0.15);
+    border: 2px solid var(--fuchsia); /* Ροζ border */
+}
+
+.signup-login-header img {
+    width: 50px;
+    height: 50px;
+    margin-right: 15px;
+    /* Φυσικά χρώματα */
+}
+
+.signup-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--fuchsia); /* Ροζ γράμματα */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.signup-box {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255, 20, 147, 0.15);
+    border: 2px solid var(--fuchsia); /* Ροζ border */
+}
+
+.signup-box h2 {
+    margin: 0 0 10px 0;
+    color: var(--fuchsia);
+    font-size: 28px;
+    text-align: center;
+}
+
+.signup-subtitle {
+    color: var(--fuchsia-light);
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.signup-form-group {
+    margin-bottom: 25px;
+}
+
+.signup-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--fuchsia);
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.signup-form-group input,
+.signup-form-group select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #ffccd5;
+    border-radius: 12px;
+    font-size: 16px;
+    box-sizing: border-box;
+    background-color: #fff9fb;
+    transition: all 0.3s ease;
+}
+
+.signup-form-group input:focus,
+.signup-form-group select:focus {
+    outline: none;
+    border-color: var(--fuchsia);
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(255, 20, 147, 0.1);
+}
+
+.signup-form-group input::placeholder {
+    color: #ffb3c6;
+}
+
+/* Κουμπί submit - ΑΣΠΡΟ με ροζ γράμματα */
+.signup-submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: white; /* ΑΣΠΡΟ background */
+    color: var(--fuchsia); /* Ροζ γράμματα */
+    border: 2px solid var(--fuchsia); /* Ροζ border */
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+.signup-submit-btn:hover {
+    background: var(--fuchsia); /* Ροζ στο hover */
+    color: white; /* Λευκά γράμματα στο hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 20, 147, 0.3);
+}
+
+.signup-submit-btn:active {
+    transform: translateY(0);
+}
+
+.signup-error-message {
+    background-color: #ffe6ee;
+    color: #d81b60;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 2px solid #ffccd5;
+    text-align: center;
+    font-weight: 500;
+}
+
+.signup-login-link {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--fuchsia-light);
+    font-size: 15px;
+}
+
+.signup-login-link a {
+    color: var(--fuchsia);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.signup-login-link a:hover {
+    color: var(--fuchsia-dark);
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .signup-container {
+        padding: 15px;
+        margin: 15px auto;
+    }
+
+    .signup-box {
+        padding: 25px;
+    }
+
+    .signup-login-header {
+        padding: 15px;
+    }
+
+    .signup-title {
+        font-size: 26px;
+    }
+
+    .signup-box h2 {
+        font-size: 24px;
+    }
+
+    .signup-back-btn {
+        margin: 15px;
+        padding: 10px 16px;
+    }
+}
+/* ========== SIGNUP PAGE STYLES ========== */
+/* ΜΟΝΟ ΓΙΑ ΤΗΝ ΣΕΛΙΔΑ ΕΓΓΡΑΦΗΣ */
+
+.signup-body {
+    background-color: #ffffff; /* ΑΣΠΡΟ background */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.signup-container {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* Κουμπί επιστροφής - ΑΣΠΡΟ με ροζ γράμματα */
+.signup-back-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 20px;
+    margin: 20px;
+    background-color: white; /* ΑΣΠΡΟ background */
+    color: var(--fuchsia); /* Ροζ γράμματα */
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 0 4px 12px rgba(255, 20, 147, 0.2);
+    border: 2px solid var(--fuchsia); /* Ροζ border */
+    transition: all 0.3s ease;
+}
+
+.signup-back-btn:hover {
+    background-color: var(--fuchsia); /* Ροζ στο hover */
+    color: white; /* Λευκά γράμματα στο hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 20, 147, 0.3);
+    text-decoration: none;
+}
+
+.signup-back-btn-logo {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    /* Χωρίς filter - φυσικά χρώματα */
+}
+
+/* Header - ΑΣΠΡΟ με ροζ γράμματα */
+.signup-login-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: white; /* ΑΣΠΡΟ background */
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(255, 20, 147, 0.15);
+    border: 2px solid var(--fuchsia); /* Ροζ border */
+}
+
+.signup-login-header img {
+    width: 50px;
+    height: 50px;
+    margin-right: 15px;
+    /* Φυσικά χρώματα */
+}
+
+.signup-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--fuchsia); /* Ροζ γράμματα */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.signup-box {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255, 20, 147, 0.15);
+    border: 2px solid var(--fuchsia); /* Ροζ border */
+}
+
+.signup-box h2 {
+    margin: 0 0 10px 0;
+    color: var(--fuchsia);
+    font-size: 28px;
+    text-align: center;
+}
+
+.signup-subtitle {
+    color: var(--fuchsia-light);
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.signup-form-group {
+    margin-bottom: 25px;
+}
+
+.signup-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--fuchsia);
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.signup-form-group input,
+.signup-form-group select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #ffccd5;
+    border-radius: 12px;
+    font-size: 16px;
+    box-sizing: border-box;
+    background-color: #fff9fb;
+    transition: all 0.3s ease;
+}
+
+.signup-form-group input:focus,
+.signup-form-group select:focus {
+    outline: none;
+    border-color: var(--fuchsia);
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(255, 20, 147, 0.1);
+}
+
+.signup-form-group input::placeholder {
+    color: #ffb3c6;
+}
+
+/* Κουμπί submit - ΑΣΠΡΟ με ροζ γράμματα */
+.signup-submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: white; /* ΑΣΠΡΟ background */
+    color: var(--fuchsia); /* Ροζ γράμματα */
+    border: 2px solid var(--fuchsia); /* Ροζ border */
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+.signup-submit-btn:hover {
+    background: var(--fuchsia); /* Ροζ στο hover */
+    color: white; /* Λευκά γράμματα στο hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 20, 147, 0.3);
+}
+
+.signup-submit-btn:active {
+    transform: translateY(0);
+}
+
+.signup-error-message {
+    background-color: #ffe6ee;
+    color: #d81b60;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 2px solid #ffccd5;
+    text-align: center;
+    font-weight: 500;
+}
+
+.signup-login-link {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--fuchsia-light);
+    font-size: 15px;
+}
+
+.signup-login-link a {
+    color: var(--fuchsia);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.signup-login-link a:hover {
+    color: var(--fuchsia-dark);
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .signup-container {
+        padding: 15px;
+        margin: 15px auto;
+    }
+
+    .signup-box {
+        padding: 25px;
+    }
+
+    .signup-login-header {
+        padding: 15px;
+    }
+
+    .signup-title {
+        font-size: 26px;
+    }
+
+    .signup-box h2 {
+        font-size: 24px;
+    }
+
+    .signup-back-btn {
+        margin: 15px;
+        padding: 10px 16px;
+    }
+}
+/* ================= ROOT VARIABLES ================= */
+:root {
+    --fuchsia: #ff1493;
+    --fuchsia-light: #ff66b2;
+    --fuchsia-dark: #e01283;
+    --text: #111;
+    --muted: #666;
+    --bg: #fff;
+    --card: #fafafa;
+    --border: #eee;
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* ================= RESET ================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    height: 100%;
+}
+
+/* ================= TYPOGRAPHY ================= */
+.title-xl { font-size: 1.6rem; font-weight: 800; }
+.title-lg { font-size: 1.25rem; font-weight: 800; }
+.muted { color: var(--muted); }
+
+/* ================= LINKS ================= */
+a { color: var(--fuchsia); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ================= BUTTONS ================= */
+button {
+    cursor: pointer;
+    border: 0;
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    font-weight: 600;
+    background: var(--fuchsia);
+    color: #fff;
+    transition: 0.3s ease;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+button:hover { opacity: 0.9; }
+button.ghost {
+    background: transparent;
+    color: var(--fuchsia);
+    border: 2px solid var(--fuchsia);
+}
+button.ghost:hover {
+    background: var(--fuchsia);
+    color: #fff;
+}
+
+/* ================= HEADER BUTTON STYLES ================= */
+.solid {
+    display: inline-block;
+    background: var(--fuchsia);
+    color: white;
+    padding: 0.7rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+    text-decoration: none;
+}
+.solid:hover { opacity: 0.9; text-decoration: none; }
+
+/* ================= FORMS ================= */
+input, select { width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 12px; font-family: inherit; font-size: 0.9rem; }
+
+/* ================= CONTAINER / GRID ================= */
+.container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+.grid { display: grid; gap: 16px; }
+.grid.cards { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.row { display: flex; gap: 12px; align-items: center; }
+.space { height: 16px; }
+
+/* ================= HEADER ================= */
+#siteHeader { position: relative; background: #fff; border-bottom: 1px solid var(--border); width: 100%; }
+.topbar { display: flex; align-items: center; gap: 16px; padding: 1rem 0; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 220px; }
+.brand img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+.brand .title { font-weight: 800; font-size: 1.5rem; }
+.searchbar { flex: 1; display: flex; gap: 8px; max-width: 400px; }
+.searchbar input { flex: 1; min-width: 200px; }
+.searchbar button { white-space: nowrap; padding: 0.75rem 1.5rem; }
+.actions { display: flex; gap: 12px; align-items: center; margin-left: auto; }
+.auth-buttons { display: flex; gap: 10px; align-items: center; }
+
+/* ================= FILTERS ================= */
+.filters {
+    display: flex; /* ΜΙΑ ΓΡΑΜΜΗ */
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0 20px 0;
+}
+.filters select,
+.filters input[type="date"],
+.filters button {
+    padding: 8px 12px;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+.filter-buttons { display: flex; gap: 10px; }
+
+/* ================= CARDS ================= */
+.card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+}
+.card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.card .p { padding: 12px 14px; }
+.reserve-btn {
+    background: var(--fuchsia);
+    color: white;
+    border: none;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.reserve-btn:hover { opacity: 0.9; }
+.pill {
+    background: var(--card);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    display: inline-block;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    border-top: 1px solid var(--border);
+    padding: 14px 16px;
+    color: var(--muted);
+    margin-top: 2rem;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .topbar { flex-direction: column; padding: 0.5rem 0; gap: 1rem; }
+    .actions { margin-left: 0; width: 100%; justify-content: center; }
+    .searchbar { max-width: 100%; width: 100%; }
+    .filters { flex-direction: column; align-items: stretch; }
+    .filter-buttons { width: 100%; justify-content: flex-start; }
+    .filters select, .filters input[type="date"], .filters button { width: 100%; }
+    .grid.cards { grid-template-columns: 1fr; }
+    .brand { min-width: auto; justify-content: center; width: 100%; }
+    .brand img { width: 50px; height: 50px; }
+}
+
+@media (max-width: 480px) {
+    .title-xl { font-size: 1.4rem; }
+    .grid.cards { grid-template-columns: 1fr; }
+    .filters select, .filters input[type="date"], .filters button { width: 100%; margin-bottom: 8px; }
+}

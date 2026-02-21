@@ -1,0 +1,287 @@
+/* ========== SIGNUP PAGE STYLES ONLY ========== */
+:root {
+    --fuchsia: #ff1493;
+    --fuchsia-light: #ff66b2;
+    --fuchsia-dark: #e01283;
+    --text: #111;
+    --muted: #666;
+    --bg: #fff;
+    --card: #fafafa;
+    --border: #eee;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --error: #e74c3c;
+    --success: #2ecc71;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Κουμπί επιστροφής */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: transparent;
+    color: var(--fuchsia);
+    border: 2px solid var(--fuchsia);
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: var(--fuchsia);
+    color: #fff;
+}
+
+/* Κύριος container */
+.signup-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    margin: 60px auto 30px;
+}
+
+/* Λογότυπο */
+.login-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.login-header:hover {
+    opacity: 0.8;
+}
+
+.login-header img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.login-header .title {
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: var(--fuchsia);
+    margin: 0;
+}
+
+/* Φόρμα */
+.signup-box {
+    background-color: white;
+    padding: 35px 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    border: 1px solid var(--border);
+}
+
+.signup-box h2 {
+    text-align: center;
+    margin-bottom: 8px;
+    color: var(--fuchsia);
+    font-weight: 800;
+    font-size: 1.6rem;
+}
+
+.signup-subtitle {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Form groups */
+.form-group {
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--text);
+    font-size: 0.85rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--fuchsia);
+    box-shadow: 0 0 0 3px rgba(255, 20, 147, 0.1);
+}
+
+.form-group input.error {
+    border-color: var(--error);
+}
+
+.form-group input.success {
+    border-color: var(--success);
+}
+
+/* Error messages */
+.error-message {
+    color: var(--error);
+    font-size: 0.75rem;
+    margin-top: 5px;
+    display: none;
+}
+
+/* Password wrapper για εμφάνιση/απόκρυψη */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 85px;
+    width: 100%;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.password-toggle:hover {
+    background: rgba(0,0,0,0.05);
+}
+
+/* Κουμπί submit */
+.signup-box button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background: var(--fuchsia);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.signup-box button[type="submit"]:hover {
+    opacity: 0.9;
+}
+
+/* Σύνδεση link */
+.signup-login-link {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.signup-login-link a {
+    color: var(--fuchsia);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.signup-login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Error message styling */
+.signup-error-message {
+    background-color: #fee;
+    color: var(--error);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    border: 1px solid #fcc;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .signup-container {
+        padding: 10px;
+        margin: 50px auto 20px;
+    }
+    
+    .signup-box {
+        padding: 25px 15px;
+    }
+    
+    .back-btn {
+        top: 10px;
+        left: 10px;
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .login-header img {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .login-header .title {
+        font-size: 1.4rem;
+    }
+    
+    .signup-box h2 {
+        font-size: 1.4rem;
+    }
+}
